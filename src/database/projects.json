@@ -1,23 +1,832 @@
 [
     {
-        "slug": "projet-1",
-        "name": "Projet 1",
-        "description": "Courte description du premier projet.",
-        "image": "https://placehold.co/600x400?text=Projet+1",
-        "technologies": ["HTML", "CSS"]
+        "slug": "super-smash-bros-items",
+        "ref": "002",
+        "name": "Super Smash Bros Items",
+        "genre": "web-ux",
+        "tag": "SAÉ 4.02 · E-commerce",
+        "couleur": "#e8572a",
+        "texte": "clair",
+        "fond": "#3a1a10",
+        "accent": "#ff8a5c",
+        "cadre": "SAÉ 4.02",
+        "kind": "E-commerce · 3D · Campagne",
+        "description": "Et si une plateforme d’achat-vente débarquait dans Super Smash Bros Ultimate ? Une boutique des objets du jeu, ses modèles 3D, une story animée, des posts Instagram et un mini-jeu publicitaire jouable.",
+        "sections": [
+            {
+                "titre": "Le brief",
+                "texte": "Imaginer qu’une plateforme de vente entre particuliers comme Leboncoin ou Vinted s’installe dans l’univers d’un jeu vidéo culte, puis concevoir, développer et promouvoir ce site. Les objets vendus et chaque texte doivent avoir du sens dans l’univers du jeu, tout en respectant les vrais codes du e-commerce : catégories, fiches produit, filtres, panier et commande."
+            },
+            {
+                "titre": "Super Smash Bros Items",
+                "texte": "J’ai choisi Super Smash Bros Ultimate, dont les objets viennent de toutes les licences Nintendo : champignons, carapaces, Poké Balls, Super étoile… La boutique permet d’acheter et de vendre ces objets. Elle a été maquettée sur Figma puis développée sur WordPress avec un thème FSE personnalisé et WooCommerce."
+            },
+            {
+                "titre": "La 3D",
+                "texte": "Treize objets emblématiques du jeu modélisés sur Blender, à faire tourner ci-dessus. Ils servent sur le site et dans la story animée."
+            },
+            {
+                "titre": "La campagne",
+                "texte": "Une story verticale en motion design, une série de posts Instagram qui teasent l’arrivée de la boutique, et une bannière publicitaire jouable : un mini-jeu à un bouton en p5.js. On y incarne Sonic, qui a 20 secondes pour attraper les Smash Balls et les étoiles en évitant les champignons poison et les fausses Smash Balls."
+            }
+        ],
+        "outils": [
+            "WordPress",
+            "WooCommerce",
+            "Figma",
+            "Blender",
+            "After Effects",
+            "p5.js"
+        ],
+        "liens": [
+            {
+                "label": "Jouer au mini-jeu",
+                "href": "https://cyprienlardier.github.io/Portfolio/mini-jeu/index.html"
+            },
+            {
+                "label": "Voir la vidéo",
+                "href": "https://www.youtube.com/watch?v=88xW4Zeu7Js"
+            }
+        ],
+        "image": "/images/projets/super-smash-bros-items/ssb-posts.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/super-smash-bros-items/ssb-posts.webp",
+                "alt": "Cinq publications Instagram annonçant la boutique Super Smash Bros Items"
+            }
+        ]
     },
     {
-        "slug": "projet-2",
-        "name": "Projet 2",
-        "description": "Courte description du deuxième projet.",
-        "image": "https://placehold.co/600x400?text=Projet+2",
-        "technologies": ["JavaScript"]
+        "slug": "hiero-flyers-2026",
+        "ref": "003",
+        "name": "Hiero — Flyers 2026",
+        "genre": "design-graphique",
+        "tag": "SAÉ 5.01 · Flyers",
+        "couleur": "#f4a6b8",
+        "texte": "sombre",
+        "fond": "#3d1f2a",
+        "accent": "#f4a6b8",
+        "cadre": "SAÉ 5.01",
+        "kind": "Illustration · Photomontage",
+        "description": "Les 4 flyers « programme des concerts » de l’année 2026 pour la fédération Hiero à Limoges : un personnage hybride par saison, entre pop culture, humour et clins d’œil à Limoges.",
+        "sections": [
+            {
+                "titre": "Le brief",
+                "texte": "La fédération Hiero, à Limoges, publie tous les trois mois un flyer qui présente les concerts à venir. Elle m’a commandé les quatre visuels de communication de l’année 2026, pour un public de 18 à 55 ans à Limoges et dans la région."
+            },
+            {
+                "titre": "L’intention",
+                "texte": "Rester dans l’esprit des visuels Hiero : un personnage hybride, issu d’un photomontage intrigant, qui se démarque des flyers commerciaux. Le dosage : 30 % de pop culture, 30 % de fun, 20 % de décalé, 10 % de mystère laissé à l’interprétation et 10 % de clins d’œil à Limoges (porcelaine, bâtiments, basket…)."
+            },
+            {
+                "titre": "La série",
+                "texte": "Un personnage par saison : un bonhomme de neige qui se réchauffe au coin du feu en hiver, une tête de marguerite aux platines (des ballons de basket en guise de vinyles) au printemps, une glace qui surfe sur un esquimau en été, et une citrouille guitariste devant une salle de sport en automne. Chaque recto porte l’illustration, chaque verso le programme de la saison."
+            },
+            {
+                "titre": "La démarche",
+                "texte": "Analyse de la communication Hiero et des artistes programmés, recherche de photos et de styles de référence, croquis de poses et de mises en scène, puis tests techniques. L’illustration principale a ensuite servi de base à la série, affinée au fil des retours des autres étudiants et de l’intervenant."
+            },
+            {
+                "titre": "Techniques",
+                "texte": "Une semaine dédiée à Photoshop : détourage précis à la tablette, brushes paramétrés, textures et trames, travail des filtres et de la colorimétrie, calques organisés et fichiers préparés pour l’impression comme pour l’écran."
+            }
+        ],
+        "outils": [
+            "Photoshop",
+            "Photomontage",
+            "Détourage",
+            "Mise en page"
+        ],
+        "liens": [],
+        "image": "/images/projets/hiero-flyers-2026/hiero-hiver-recto.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/hiero-flyers-2026/hiero-hiver-recto.webp",
+                "alt": "Flyer hiver : bonhomme de neige à lunettes de soleil qui se réchauffe au feu de camp"
+            },
+            {
+                "src": "/images/projets/hiero-flyers-2026/hiero-hiver-verso.webp",
+                "alt": "Programme des concerts de décembre à février"
+            },
+            {
+                "src": "/images/projets/hiero-flyers-2026/hiero-printemps-recto.webp",
+                "alt": "Flyer printemps : personnage à tête de marguerite qui mixe sur des ballons de basket"
+            },
+            {
+                "src": "/images/projets/hiero-flyers-2026/hiero-printemps-verso.webp",
+                "alt": "Programme des concerts de mars à mai"
+            },
+            {
+                "src": "/images/projets/hiero-flyers-2026/hiero-ete-recto-B0UPm-_w.webp",
+                "alt": "Flyer été : glace à l’italienne en chemise hawaïenne qui surfe sur un esquimau"
+            },
+            {
+                "src": "/images/projets/hiero-flyers-2026/hiero-ete-verso.webp",
+                "alt": "Programme des concerts de juin à août"
+            },
+            {
+                "src": "/images/projets/hiero-flyers-2026/hiero-automne-recto.webp",
+                "alt": "Flyer automne : citrouille guitariste devant une salle de sport"
+            },
+            {
+                "src": "/images/projets/hiero-flyers-2026/hiero-automne-verso.webp",
+                "alt": "Programme des concerts de septembre à novembre"
+            }
+        ]
     },
     {
-        "slug": "projet-3",
-        "name": "Projet 3",
-        "description": "Courte description du troisième projet.",
-        "image": "https://placehold.co/600x400?text=Projet+3",
-        "technologies": ["PHP", "MySQL"]
+        "slug": "olivium",
+        "ref": "005",
+        "name": "Olivium",
+        "genre": "web-ux",
+        "tag": "UX/UI · Figma",
+        "couleur": "#f2b33d",
+        "texte": "sombre",
+        "fond": "#173f35",
+        "accent": "#f2b33d",
+        "cadre": "Projet scolaire",
+        "kind": "E-commerce · UX/UI",
+        "description": "Prototype complet d’un site de vente d’huile d’olive premium, en versions desktop et mobile.",
+        "sections": [
+            {
+                "titre": "Le projet",
+                "texte": "Concevoir le prototype d’un site e-commerce dédié à une huile d’olive premium, avec une expérience fluide et élégante qui reflète la qualité et l’authenticité du produit."
+            },
+            {
+                "titre": "Démarche UX/UI",
+                "texte": "Un parcours d’achat pensé pour mettre le produit en valeur : navigation intuitive, fiches produit claires et tunnel de commande simplifié, décliné en desktop et mobile."
+            },
+            {
+                "titre": "Direction artistique",
+                "texte": "Une palette naturelle qui évoque la Méditerranée et les oliveraies. Chaque élément renforce la confiance et raconte l’histoire du produit et de ses origines."
+            }
+        ],
+        "outils": [
+            "Figma",
+            "UX",
+            "UI design",
+            "Responsive"
+        ],
+        "liens": [
+            {
+                "label": "Prototype desktop",
+                "href": "https://www.figma.com/proto/s0uRLxY3up9j6WaXUmC8PV/CYPRIEN-LARDIER--Olivium?node-id=2261-183&t=ylHCEJzhY62bGkJS-0&scaling=min-zoom&content-scaling=fixed&page-id=2094%3A2&starting-point-node-id=2261%3A183"
+            },
+            {
+                "label": "Prototype mobile",
+                "href": "https://www.figma.com/proto/s0uRLxY3up9j6WaXUmC8PV/CYPRIEN-LARDIER--Olivium?node-id=2261-520&t=ylHCEJzhY62bGkJS-0&scaling=min-zoom&content-scaling=fixed&page-id=2094%3A2&starting-point-node-id=2261%3A520&show-proto-sidebar=1"
+            }
+        ],
+        "image": "/images/projets/olivium/olivium.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/olivium/olivium.webp",
+                "alt": "Page d’accueil du site Olivium"
+            }
+        ]
+    },
+    {
+        "slug": "animation-2d",
+        "ref": "001",
+        "name": "Animation 2D",
+        "genre": "motion-video",
+        "tag": "Motion · After Effects",
+        "couleur": "#2f5da8",
+        "texte": "clair",
+        "fond": "#142a4d",
+        "accent": "#8fb3ec",
+        "cadre": "Projet scolaire",
+        "kind": "Animation 2D",
+        "description": "15 secondes pour donner vie à un paysage vectoriel : caméra, parallaxe et son synchronisé.",
+        "sections": [
+            {
+                "titre": "Le projet",
+                "texte": "Animer pendant 15 secondes un paysage touristique vectoriel dessiné sur Illustrator, avec After Effects."
+            },
+            {
+                "titre": "Techniques",
+                "texte": "Mouvements de caméra, animations fluides des éléments, effets de parallaxe et transitions dynamiques. Le son a été ajouté et synchronisé sur Premiere Pro."
+            }
+        ],
+        "outils": [
+            "Illustrator",
+            "After Effects",
+            "Premiere Pro"
+        ],
+        "liens": [
+            {
+                "label": "Voir la vidéo",
+                "href": "https://www.youtube.com/watch?v=s_cvg62bJGE"
+            }
+        ],
+        "image": "/images/projets/animation-2d/motion.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/animation-2d/motion.webp",
+                "alt": "Illustration du phare animée"
+            }
+        ]
+    },
+    {
+        "slug": "metiers-de-la-ceramique",
+        "ref": "004",
+        "name": "Métiers de la céramique",
+        "genre": "design-graphique",
+        "tag": "SAÉ 5.01 · Illustration",
+        "couleur": "#1f6f5c",
+        "texte": "clair",
+        "fond": "#10342b",
+        "accent": "#7fd1b9",
+        "cadre": "SAÉ 5.01",
+        "kind": "Illustration · Kit graphique",
+        "description": "Un kit de huit personnages vectoriels pour le « Parcours des métiers de la céramique » de l’office de tourisme de Limoges, avec sa charte d’utilisation et un flyer de mise en situation.",
+        "sections": [
+            {
+                "titre": "Le brief",
+                "texte": "L’office de tourisme de Limoges lance un parcours de visites d’ateliers, d’entreprises et de laboratoires autour de la céramique d’aujourd’hui. Il m’a demandé un kit de personnages en activité, sans décor, que son service communication pourra réutiliser sur tous ses supports : guide, flyer, affiche, réseaux sociaux, motion design. Cible : les touristes français et internationaux."
+            },
+            {
+                "titre": "Le kit",
+                "texte": "Huit métiers qui montrent une céramique vivante et inattendue : décoratrice sur porcelaine, chercheur, laborantin, prothésiste dentaire, astronome, électronicien, impression 3D et pilote devant un réacteur d’avion. Un style inclusif et actuel, des postures, des tenues et des couleurs variées pour distinguer chaque métier."
+            },
+            {
+                "titre": "Le style",
+                "texte": "Trois codes inspirés de la porcelaine de Limoges : des zones blanches qui rappellent sa finesse, des contours dorés comme les filets des pièces décorées, et un pointillisme qui donne du volume et évoque la minutie du travail artisanal."
+            },
+            {
+                "titre": "Charte et mise en situation",
+                "texte": "Une charte d’utilisation fixe la palette de dix couleurs, les règles de construction et les interdits (déformer, changer les contours ou les couleurs, poser sur un fond chargé…). Le kit est mis en situation sur un flyer A6 du parcours."
+            }
+        ],
+        "outils": [
+            "Illustrator",
+            "Illustration vectorielle",
+            "Charte graphique",
+            "Mise en page"
+        ],
+        "liens": [],
+        "image": "/images/projets/metiers-de-la-ceramique/ceramique-flyer.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-flyer.webp",
+                "alt": "Flyer « Parcours des métiers de la céramique » réunissant les personnages du kit"
+            },
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-decoratrice.webp",
+                "alt": "Décoratrice qui peint un motif sur un vase en porcelaine"
+            },
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-chercheur.webp",
+                "alt": "Chercheur en blouse qui examine un échantillon à la loupe"
+            },
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-laborantin.webp",
+                "alt": "Laborantin en blouse qui tient une éprouvette"
+            },
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-dentiste.webp",
+                "alt": "Prothésiste dentaire qui présente un dentier"
+            },
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-astronome.webp",
+                "alt": "Astronome qui regarde dans une lunette"
+            },
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-electronique.webp",
+                "alt": "Technicien qui tient une carte électronique"
+            },
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-impression-3d.webp",
+                "alt": "Personnage qui regarde une imprimante 3D fabriquer un vase"
+            },
+            {
+                "src": "/images/projets/metiers-de-la-ceramique/ceramique-pilote.webp",
+                "alt": "Pilote en uniforme à côté d’un réacteur d’avion"
+            }
+        ]
+    },
+    {
+        "slug": "ugc-miam",
+        "ref": "006",
+        "name": "UGC Miam",
+        "genre": "design-graphique",
+        "tag": "Branding",
+        "couleur": "#8c2f39",
+        "texte": "clair",
+        "fond": "#2e1015",
+        "accent": "#f08a95",
+        "cadre": "Projet scolaire",
+        "kind": "Identité de marque · Marketing",
+        "description": "Identité visuelle et stratégie marketing d’une marque fictive de snacking pour les cinémas UGC.",
+        "sections": [
+            {
+                "titre": "Le projet",
+                "texte": "Créer de A à Z UGC Miam, une marque de produits alimentaires vendus dans les cinémas UGC : logo, packaging et stratégie de lancement."
+            },
+            {
+                "titre": "Identité visuelle",
+                "texte": "Un logo entre cinéma et gourmandise, décliné en mockups sur packagings, gobelets, sacs et affiches pour une marque forte qui s’intègre naturellement à l’univers UGC."
+            },
+            {
+                "titre": "Stratégie marketing",
+                "texte": "Cibles, positionnement, canaux de communication et actions promotionnelles pour un lancement mémorable qui renforce l’image premium d’UGC."
+            }
+        ],
+        "outils": [
+            "Illustrator",
+            "Photoshop",
+            "Branding",
+            "Marketing"
+        ],
+        "liens": [],
+        "image": "/images/projets/ugc-miam/ugc-mockup-1.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/ugc-miam/ugc-mockup-1.webp",
+                "alt": "Pots de pop-corn Bang Pop UGC Miam"
+            },
+            {
+                "src": "/images/projets/ugc-miam/ugc-mockup-2.webp",
+                "alt": "Gobelets Blood Sips UGC Miam"
+            },
+            {
+                "src": "/images/projets/ugc-miam/ugc-marketing.webp",
+                "alt": "Affiche et publications Instagram UGC Miam"
+            },
+            {
+                "src": "/images/projets/ugc-miam/ugc-logo-DV-Y6Qi0.webp",
+                "alt": "Logo UGC Miam"
+            }
+        ]
+    },
+    {
+        "slug": "plateforme-de-streaming",
+        "ref": "007",
+        "name": "Plateforme de streaming",
+        "genre": "web-ux",
+        "tag": "SAÉ 2.03 · Web",
+        "couleur": "#b9a6e0",
+        "texte": "sombre",
+        "fond": "#241d3a",
+        "accent": "#b9a6e0",
+        "cadre": "SAÉ 2.03",
+        "kind": "Développement web",
+        "description": "Un site de streaming connecté à une base de données : catalogue, recherche et gestion des utilisateurs.",
+        "sections": [
+            {
+                "titre": "Le projet",
+                "texte": "Développer une plateforme de streaming complète connectée à une base de données dynamique, pour parcourir, rechercher et visionner du contenu."
+            },
+            {
+                "titre": "Ce que j’ai fait",
+                "texte": "De la conception de la base de données à l’interface finale : gestion des utilisateurs, recherche avancée et optimisation des performances pour une navigation fluide."
+            }
+        ],
+        "outils": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "PHP",
+            "MySQL"
+        ],
+        "liens": [
+            {
+                "label": "Visiter le site",
+                "href": "https://lardier-sae203.mmi-limoges.fr"
+            }
+        ],
+        "image": "/images/projets/plateforme-de-streaming/streaming.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/plateforme-de-streaming/streaming.webp",
+                "alt": "Page d’accueil de la plateforme de streaming"
+            }
+        ]
+    },
+    {
+        "slug": "jeux-de-tarot",
+        "ref": "008",
+        "name": "Jeux de tarot",
+        "genre": "design-graphique",
+        "tag": "Illustration",
+        "couleur": "#4b3a78",
+        "texte": "clair",
+        "fond": "#1c1530",
+        "accent": "#c3b2f0",
+        "cadre": "Projet scolaire",
+        "kind": "Illustration",
+        "description": "Deux jeux de tarot complets, chacun avec son propre style, sur Illustrator et Photoshop.",
+        "sections": [
+            {
+                "titre": "Le projet",
+                "texte": "Créer deux jeux de tarot complets avec deux styles visuels distincts, l’un sur Adobe Illustrator, l’autre sur Adobe Photoshop."
+            },
+            {
+                "titre": "Objectifs",
+                "texte": "Explorer les possibilités de chaque outil tout en gardant une cohérence graphique au sein de chaque jeu. Chaque carte raconte une histoire dans l’univers symbolique du tarot."
+            },
+            {
+                "titre": "Techniques",
+                "texte": "Illustration vectorielle pour un rendu épuré et moderne d’un côté, manipulation photo et textures pour un rendu plus organique et mystique de l’autre."
+            }
+        ],
+        "outils": [
+            "Illustrator",
+            "Photoshop",
+            "Illustration"
+        ],
+        "liens": [],
+        "image": "/images/projets/jeux-de-tarot/tarot-2.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-2.webp",
+                "alt": "Carte VIII — La Justice"
+            },
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-1.webp",
+                "alt": "Dos des cartes, orné d’un C"
+            },
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-3.webp",
+                "alt": "Carte X — La Roue de Fortune"
+            },
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-4.webp",
+                "alt": "Carte XIII — L’Arcane sans nom"
+            },
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-5.webp",
+                "alt": "Carte XII — Le Pendu"
+            },
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-6.webp",
+                "alt": "Carte XVIII — La Lune"
+            },
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-7.webp",
+                "alt": "Carte XIX — Le Soleil"
+            },
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-8-CsIrk-6C.webp",
+                "alt": "Carte VI — L’Amoureux"
+            },
+            {
+                "src": "/images/projets/jeux-de-tarot/tarot-9.webp",
+                "alt": "Carte XVII — L’Étoile"
+            }
+        ]
+    },
+    {
+        "slug": "logo-hiboux",
+        "ref": "009",
+        "name": "Logo Hiboux",
+        "genre": "design-graphique",
+        "tag": "Logo · Concours BDE",
+        "couleur": "#e8d5b5",
+        "texte": "sombre",
+        "fond": "#2b241a",
+        "accent": "#e8d5b5",
+        "cadre": "Projet perso",
+        "kind": "Logo · Concours BDE",
+        "description": "Ma proposition au concours du BDE pour le logo imprimé sur le pull de promo.",
+        "sections": [
+            {
+                "titre": "Le projet",
+                "texte": "Un concours organisé par le BDE de mon IUT pour choisir le logo du pull de l’année : l’occasion de m’exprimer tout en respectant l’identité de l’établissement."
+            },
+            {
+                "titre": "Le logo",
+                "texte": "Un hibou, symbole de sagesse et de connaissance, dessiné sur Illustrator avec des lignes fluides et une composition équilibrée, pensé pour se décliner facilement sur tous les supports."
+            }
+        ],
+        "outils": [
+            "Illustrator",
+            "Logo",
+            "Vectoriel"
+        ],
+        "liens": [],
+        "image": "/images/projets/logo-hiboux/hiboux.svg",
+        "gallery": [
+            {
+                "src": "/images/projets/logo-hiboux/hiboux.svg",
+                "alt": "Logo hibou MMI"
+            }
+        ]
+    },
+    {
+        "slug": "conseil-municipal",
+        "ref": "010",
+        "name": "Conseil municipal",
+        "genre": "design-graphique",
+        "tag": "Stage · Affiche",
+        "couleur": "#3c7a89",
+        "texte": "clair",
+        "fond": "#12303a",
+        "accent": "#8fd0de",
+        "cadre": "Stage",
+        "kind": "Affiche",
+        "description": "Affiche annonçant la diffusion en direct du conseil municipal sur la page Facebook de la ville.",
+        "sections": [],
+        "outils": [
+            "InDesign",
+            "Photoshop"
+        ],
+        "liens": [],
+        "image": "/images/projets/conseil-municipal/affiche-conseil.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/conseil-municipal/affiche-conseil.webp",
+                "alt": "Affiche « Conseil municipal en direct », mardi 28 avril à 18 h"
+            }
+        ]
+    },
+    {
+        "slug": "maisons-fleuries",
+        "ref": "011",
+        "name": "Maisons fleuries",
+        "genre": "design-graphique",
+        "tag": "Stage · Affiche",
+        "couleur": "#9bc46b",
+        "texte": "sombre",
+        "fond": "#1f3317",
+        "accent": "#9bc46b",
+        "cadre": "Stage",
+        "kind": "Affiche",
+        "description": "Affiche des portes ouvertes des serres municipales et du concours des maisons fleuries 2026, avec son coupon d’inscription.",
+        "sections": [],
+        "outils": [
+            "InDesign",
+            "Photoshop"
+        ],
+        "liens": [],
+        "image": "/images/projets/maisons-fleuries/affiche-maisons-fleuries.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/maisons-fleuries/affiche-maisons-fleuries.webp",
+                "alt": "Affiche « Portes ouvertes des serres municipales » et concours « Maisons fleuries 2026 »"
+            }
+        ]
+    },
+    {
+        "slug": "10-ans-des-inondations",
+        "ref": "012",
+        "name": "10 ans des inondations",
+        "genre": "design-graphique",
+        "tag": "Stage · Flyer",
+        "couleur": "#4f6d8f",
+        "texte": "clair",
+        "fond": "#18222f",
+        "accent": "#a9c3df",
+        "cadre": "Stage",
+        "kind": "Flyer",
+        "description": "Flyer du rassemblement « Le Bourgeau n’oublie pas », pour le 10e anniversaire des inondations de 2016.",
+        "sections": [],
+        "outils": [
+            "InDesign",
+            "Photoshop"
+        ],
+        "liens": [],
+        "image": "/images/projets/10-ans-des-inondations/affiche-inondations.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/10-ans-des-inondations/affiche-inondations.webp",
+                "alt": "Flyer du 10e anniversaire des inondations de 2016, dimanche 7 juin 2026"
+            }
+        ]
+    },
+    {
+        "slug": "billets-musee-de-sologne",
+        "ref": "013",
+        "name": "Billets Musée de Sologne",
+        "genre": "design-graphique",
+        "tag": "Stage · Billetterie",
+        "couleur": "#d98c3f",
+        "texte": "sombre",
+        "fond": "#33200d",
+        "accent": "#e9a35a",
+        "cadre": "Stage",
+        "kind": "Billetterie",
+        "description": "Billets d’entrée gratuite au Musée de Sologne pour l’association Ballooning Adventure, samedi 23 mai 2026.",
+        "sections": [],
+        "outils": [
+            "InDesign",
+            "Photoshop"
+        ],
+        "liens": [],
+        "image": "/images/projets/billets-musee-de-sologne/billet-sologne-D-G8bdMR.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/billets-musee-de-sologne/billet-sologne-D-G8bdMR.webp",
+                "alt": "Billet d’entrée gratuite au Musée de Sologne"
+            },
+            {
+                "src": "/images/projets/billets-musee-de-sologne/planche-sologne-C-8ALrPg.webp",
+                "alt": "Planche d’impression de 12 billets du Musée de Sologne"
+            }
+        ]
+    },
+    {
+        "slug": "billets-musee-matra",
+        "ref": "014",
+        "name": "Billets Musée Matra",
+        "genre": "design-graphique",
+        "tag": "Stage · Billetterie",
+        "couleur": "#c23b3b",
+        "texte": "clair",
+        "fond": "#2f0f0f",
+        "accent": "#f07a7a",
+        "cadre": "Stage",
+        "kind": "Billetterie",
+        "description": "Billets d’entrée gratuite au Musée Matra pour l’association Ballooning Adventure, samedi 23 mai 2026.",
+        "sections": [],
+        "outils": [
+            "InDesign",
+            "Photoshop"
+        ],
+        "liens": [],
+        "image": "/images/projets/billets-musee-matra/billet-matra.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/billets-musee-matra/billet-matra.webp",
+                "alt": "Billet d’entrée gratuite au Musée Matra"
+            },
+            {
+                "src": "/images/projets/billets-musee-matra/planche-matra.webp",
+                "alt": "Planche d’impression de 12 billets du Musée Matra"
+            }
+        ]
+    },
+    {
+        "slug": "vignettes-du-site-de-la-ville",
+        "ref": "015",
+        "name": "Vignettes du site de la ville",
+        "genre": "design-graphique",
+        "tag": "Stage · Web",
+        "couleur": "#7fb7c9",
+        "texte": "sombre",
+        "fond": "#14303a",
+        "accent": "#7fb7c9",
+        "cadre": "Stage",
+        "kind": "Web · Visuels",
+        "description": "Une série de 29 vignettes pour les rubriques du site de la ville : le titre en lettres évidées laisse apparaître la photo.",
+        "sections": [],
+        "outils": [
+            "Photoshop"
+        ],
+        "liens": [],
+        "image": "/images/projets/vignettes-du-site-de-la-ville/vignettes-cover.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignettes-cover.webp",
+                "alt": "Vignettes du site de la ville"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-01.webp",
+                "alt": "Vignette « 14 juillet »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-02.webp",
+                "alt": "Vignette « Arbre de naissance »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-03.webp",
+                "alt": "Vignette « Associations »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-04.webp",
+                "alt": "Vignette « Boîte aux lettres du Père Noël »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-06.webp",
+                "alt": "Vignette « Conseil municipal junior »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-07-DBD-2jZ_.webp",
+                "alt": "Vignette « Coupure de gaz »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-08.webp",
+                "alt": "Vignette « Coupure d’eau »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-09.webp",
+                "alt": "Vignette « Coupure d’électricité »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-10.webp",
+                "alt": "Vignette « Déchets ménagers »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-11.webp",
+                "alt": "Vignette « Déchetterie »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-12.webp",
+                "alt": "Vignette « Espace Robert Serrault »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-13.webp",
+                "alt": "Vignette « État civil »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-14.webp",
+                "alt": "Vignette « Guinguette île de la Motte »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-15.webp",
+                "alt": "Vignette « Information cantine (bio) »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-16-m-SOws5l.webp",
+                "alt": "Vignette « Jeunesse »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-17.webp",
+                "alt": "Vignette « Lancement des illuminations »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-18.webp",
+                "alt": "Vignette « Location de salle »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-19.webp",
+                "alt": "Vignette « Marché de Noël »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-20.webp",
+                "alt": "Vignette « Noël en ville »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-21.webp",
+                "alt": "Vignette « Nouveaux arrivants »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-22.webp",
+                "alt": "Vignette « Parc de Beauvais »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-23.webp",
+                "alt": "Vignette « Patinoire »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-24.webp",
+                "alt": "Vignette « Piscine »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-25.webp",
+                "alt": "Vignette « Police municipale »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-26.webp",
+                "alt": "Vignette « Sécurité »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-27.webp",
+                "alt": "Vignette « Sénior »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-28.webp",
+                "alt": "Vignette « Sport »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-29.webp",
+                "alt": "Vignette « Stades »"
+            },
+            {
+                "src": "/images/projets/vignettes-du-site-de-la-ville/vignette-30-D94-YeF2.webp",
+                "alt": "Vignette « Urbanisme »"
+            }
+        ]
+    },
+    {
+        "slug": "montage-video",
+        "ref": "016",
+        "name": "Montage vidéo",
+        "genre": "motion-video",
+        "tag": "Stage · Vidéo",
+        "couleur": "#1e1a16",
+        "texte": "clair",
+        "fond": "#2a2520",
+        "accent": "#f3c76b",
+        "cadre": "Stage",
+        "kind": "Vidéo verticale",
+        "description": "Une vidéo verticale montée pendant mon stage, pour les réseaux sociaux.",
+        "sections": [],
+        "outils": [
+            "Montage vidéo"
+        ],
+        "liens": [
+            {
+                "label": "Voir la vidéo",
+                "href": "https://www.youtube.com/watch?v=O1sgWvIUCB0"
+            }
+        ],
+        "image": "/images/projets/montage-video/video-cover-wc-yRBDM.webp",
+        "gallery": [
+            {
+                "src": "/images/projets/montage-video/video-cover-wc-yRBDM.webp",
+                "alt": "Montage vidéo"
+            }
+        ]
     }
 ]

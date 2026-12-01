@@ -1,20 +1,22 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import projects from '../../database/projects.json';
+import Discotheque from '../../components/discotheque/Discotheque';
+import data from '../../database/projects.json';
+import genres from '../../database/genres.json';
+import type { Projet } from '../../components/disquaire/types';
+
+// Le JSON importé est typé « type: string » : on précise qu'il suit le type Projet.
+const projects = data as Projet[];
 ---
 
-<Layout title="Projets - Mon portfolio">
-	<h1>Mes projets</h1>
+<Layout title="La discothèque — Cyprien Lardier" large>
+	<!-- Îlot React : filtres par genre et bascule Bacs / Tracklist.
+	     Les pochettes sont des liens <a>, rendus en HTML par Astro : ils marchent même sans JavaScript. -->
+	<Discotheque client:load projets={projects} genres={genres}>
+		<h1 class="text-[56px] leading-[0.92] font-bold tracking-[-0.04em] text-encre sm:text-[110px]">La discothèque</h1>
+	</Discotheque>
 
-	<ul class="grid gap-4 sm:grid-cols-3">
-		{projects.map((project) => (
-			<li>
-				<a href={`/projets/${project.slug}`}>
-					<img src={project.image} alt={project.name} />
-					<h2>{project.name}</h2>
-					<p>{project.description}</p>
-				</a>
-			</li>
-		))}
-	</ul>
+	<p slot="footer" class="pt-[52px] pb-6 text-center text-[13px] font-medium text-brun-clair">
+		Clique sur une pochette pour sortir le disque
+	</p>
 </Layout>

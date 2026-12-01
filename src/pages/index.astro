@@ -1,9 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Disquaire from '../components/disquaire/Disquaire';
+import data from '../database/projects.json';
+import type { Projet } from '../components/disquaire/types';
+
+// Le JSON importé est typé « type: string » : on précise qu'il suit le type Projet.
+const projects = data as Projet[];
 ---
 
-<Layout title="Accueil - Mon portfolio">
-	<h1>Bonjour, je suis Prénom Nom</h1>
-	<p>Étudiant en BUT MMI. Bienvenue sur mon portfolio.</p>
-	<a href="/projets">Voir mes projets</a>
+<Layout title="Cyprien Lardier — Portfolio" large>
+	<!-- Îlot React : la platine et le bac partagent l'état « quel disque est joué ».
+	     Le texte d'intro est passé en enfant : il reste du HTML statique rendu par Astro. -->
+	<Disquaire client:load projets={projects}>
+		<h1 class="max-w-[540px] text-[44px] leading-[0.92] font-bold tracking-[-0.04em] text-encre sm:text-[72px]">
+			Salut, c'est <span class="text-orange">Cyprien</span>.
+		</h1>
+		<p class="mt-6 max-w-[480px] text-lg text-brun-texte">
+			Étudiant en 3e année de BUT MMI à l'IUT du Limousin, designer & développeur multimédia. Ici, chaque projet est
+			un disque : feuillette le bac, tire une pochette, pose-la sur la platine.
+		</p>
+	</Disquaire>
+
+	<div slot="footer" class="flex flex-wrap justify-center gap-x-8 gap-y-1 py-5 text-[13px] font-medium text-brun-clair">
+		<span>← → &nbsp;feuilleter</span>
+		<span>↵ &nbsp;écouter</span>
+		<span>Glisser-déposer &nbsp;sur la platine</span>
+	</div>
 </Layout>

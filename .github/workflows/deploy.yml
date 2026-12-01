@@ -1,0 +1,107 @@
+# Construit le portfolio et l'envoie sur le serveur FTP à chaque push sur main.
+# Configuration : voir la section « Déploiement sur le FTP » du README.
+name: Déploiement FTP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bouton « Run workflow » dans l'onglet Actions
+
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois ; un envoi en cours n'est jamais interrompu.
+concurrency:
+  group: deploy-ftp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      # Vérifie que les accès FTP sont renseignés, sans jamais afficher leurs valeurs.
+      # Rien de configuré : le site est construit mais pas envoyé.
+      # Configuration à moitié faite : erreur indiquant ce qui manque.
+      - name: Vérifier la configuration FTP
+        id: config
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR }}
+          FTP_REMOTE_DIR_SECRET: ${{ secrets.FTP_REMOTE_DIR }} # erreur fréquente : créé dans le mauvais onglet
+        run: |
+          missing=()
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_REMOTE_DIR; do
+            value="${!name}"
+            if [ -z "${value//[[:space:]]/}" ]; then
+              missing+=("$name")
+            fi
+          done
+
+          if [[ " ${missing[*]} " == *" FTP_REMOTE_DIR "* && -n "${FTP_REMOTE_DIR_SECRET//[[:space:]]/}" ]]; then
+            echo "::error title=FTP_REMOTE_DIR mal placé::FTP_REMOTE_DIR a été créé dans l'onglet Secrets : il doit être dans l'onglet Variables (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+          if [ ${#missing[@]} -eq 4 ]; then
+            echo "::notice title=Déploiement ignoré::Aucun accès FTP configuré (${missing[*]}) : le site a été construit mais pas envoyé. Voir la section « Déploiement sur le FTP » du README."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error title=Configuration FTP incomplète::Il manque : ${missing[*]}. Voir la section « Déploiement sur le FTP » du README."
+            exit 1
+          fi
+
+          # Le dossier distant doit contenir un nom de dossier : « / », « . » ou « ~ »
+          # désignent la racine du compte FTP, que le déploiement viderait.
+          dir="$(printf '%s' "$FTP_REMOTE_DIR" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')"
+          if [ -z "${dir//[\/.~]/}" ]; then
+            echo "::error title=FTP_REMOTE_DIR invalide::FTP_REMOTE_DIR (« $dir ») désigne la racine du FTP : le déploiement y effacerait tout. Indiquez le dossier du site, par exemple www/."
+            exit 1
+          fi
+          echo "remote_dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+
+      # Même version de Node que sur votre ordinateur (fichier .node-version).
+      - name: Installer Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Construire le site
+        run: npm run build
+
+      - name: Installer lftp
+        if: steps.config.outputs.deploy == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Le dossier FTP devient une copie exacte de dist/ :
+      # tout ce qui n'est pas dans dist/ y est supprimé.
+      - name: Envoyer sur le FTP
+        id: ftp
+        if: steps.config.outputs.deploy == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ steps.config.outputs.remote_dir }}
+        run: |
+          lftp -c "
+            set cmd:fail-exit yes
+            set net:max-retries 2
+            set net:timeout 20
+            set net:reconnect-interval-base 5
+            open --env-password -u \"$FTP_USERNAME\" \"$FTP_SERVER\"
+            mirror --reverse --delete --verbose dist/ \"$FTP_REMOTE_DIR\"
+          "

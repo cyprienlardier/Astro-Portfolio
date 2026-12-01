@@ -1,0 +1,120 @@
+---
+// « Face B » = le dos de l'album : la page « Qui suis-je ? ».
+// Toutes les données viennent de src/database/about.json. Page 100 % statique (aucun JavaScript).
+import Layout from '../layouts/Layout.astro';
+import about from '../database/about.json';
+---
+
+<Layout title="Face B — Qui suis-je ? — Cyprien Lardier" large>
+	<div class="grid gap-16 pt-14 pb-8 min-[1100px]:grid-cols-[560fr_684fr] min-[1100px]:gap-[100px]">
+		<!-- Colonne gauche : la pochette arrière -->
+		<div>
+			<p class="text-[13px] font-semibold tracking-wide text-brun-clair">FACE B</p>
+			<h1 class="mt-2 text-[56px] leading-[0.92] font-bold tracking-[-0.04em] text-encre sm:text-[96px]">Qui suis-je&nbsp;?</h1>
+
+			<figure class="mt-10 border-3 border-encre bg-creme p-[18px]">
+				<div class="flex items-baseline justify-between text-[11px] font-semibold text-brun-clair">
+					<span>RÉF. CL — FACE B</span>
+					<span>33 ⅓ TOURS</span>
+				</div>
+				<img
+					src={about.portrait.src}
+					alt={about.portrait.alt}
+					width="900"
+					height="900"
+					class="mt-3 aspect-square w-full rounded-[4px] object-cover object-[center_28%]"
+				/>
+				<figcaption class="mt-3 text-[11px] font-medium text-brun-clair uppercase">
+					Cyprien Lardier · Designer & développeur multimédia
+				</figcaption>
+			</figure>
+
+			<!-- Les autocollants -->
+			<ul class="mt-8 flex flex-wrap items-center gap-4" aria-label="En quatre mots">
+				{
+					about.mots.map((mot) => (
+						<li
+							class:list={[
+								'flex items-center justify-center text-[15px] font-bold shadow-[0_4px_10px_rgba(30,26,22,0.15)]',
+								mot.forme === 'rond' ? 'size-[112px] rounded-full' : 'rounded-md px-5 py-3',
+								mot.texteCouleur === 'clair' ? 'text-creme' : 'text-encre',
+							]}
+							style={`background-color: ${mot.couleur}; rotate: ${mot.rotation}deg`}
+						>
+							{mot.texte}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<!-- Colonne droite : présentation, tracklist du parcours, crédits -->
+		<div class="min-w-0 min-[1100px]:pt-[150px]">
+			{about.presentation.map((paragraphe) => <p class="mb-4 max-w-[600px] text-lg text-brun-texte">{paragraphe}</p>)}
+
+			<h2 class="mt-12 text-[13px] font-semibold tracking-wide text-brun-clair uppercase">Tracklist — Mon parcours</h2>
+			<ol class="mt-3">
+				{
+					about.parcours.map((etape, i) => (
+						<li
+							class:list={[
+								'flex min-h-[56px] items-center gap-4 border-t border-[#cdbfae] px-3 py-3',
+								i === about.parcours.length - 1 && 'border-b',
+								etape.enCours ? 'bg-moutarde text-encre' : 'text-encre',
+							]}
+							aria-current={etape.enCours ? 'step' : undefined}
+						>
+							<span class:list={['w-6 shrink-0 text-sm font-semibold', !etape.enCours && 'text-brun-clair']}>
+								{etape.enCours ? '▶' : etape.numero}
+							</span>
+							<span class="min-w-0 flex-1 text-[17px] font-medium">
+								{etape.titre}
+								{etape.detail && <span class:list={['font-normal', etape.enCours ? 'text-encre/70' : 'text-brun-clair']}> — {etape.detail}</span>}
+							</span>
+							<span class:list={['shrink-0 text-sm', etape.enCours ? 'font-bold uppercase' : 'font-medium text-brun-clair']}>{etape.date}</span>
+						</li>
+					))
+				}
+			</ol>
+
+			<h2 class="mt-12 text-xs font-semibold tracking-wide text-orange uppercase">Crédits — Instruments</h2>
+			<dl class="mt-4 flex flex-col gap-5">
+				{
+					about.outils.map((groupe, g) => (
+						<div class="grid gap-2 sm:grid-cols-[170px_1fr] sm:items-baseline">
+							<dt class="text-[13px] font-semibold text-brun-clair">{groupe.categorie}</dt>
+							<dd>
+								<ul class="flex flex-wrap gap-2">
+									{groupe.outils.map((outil, o) => (
+										<li class="group relative">
+											<span
+												tabindex="0"
+												aria-describedby={`outil-${g}-${o}`}
+												class="inline-block cursor-default rounded-full border border-encre/25 bg-white/50 px-3 py-1.5 text-sm font-medium text-encre transition-colors outline-offset-2 group-hover:border-encre group-hover:bg-encre group-hover:text-creme focus-visible:outline-2 focus-visible:outline-orange"
+											>
+												{outil.nom}
+											</span>
+											{/* Infobulle : au survol ou au focus clavier */}
+											<span
+												id={`outil-${g}-${o}`}
+												role="tooltip"
+												class="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-10 w-[230px] -translate-x-1/2 translate-y-1 rounded-md bg-encre px-3 py-2 text-xs leading-snug text-creme opacity-0 shadow-lg transition group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
+											>
+												{outil.description}
+											</span>
+										</li>
+									))}
+								</ul>
+							</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</div>
+
+	<nav slot="footer" class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#cdbfae] py-10">
+		<a href="/" class="text-[15px] font-medium text-encre">← Retour au bac</a>
+		<a href="/contact" class="text-lg font-bold text-encre">Bonus track →</a>
+	</nav>
+</Layout>

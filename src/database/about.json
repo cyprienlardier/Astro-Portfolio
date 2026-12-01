@@ -1,0 +1,67 @@
+{
+    "portrait": {
+        "src": "/images/face-b/portrait.webp",
+        "alt": "Cyprien Lardier, souriant, bras croisés, en gilet et nœud papillon dans un jardin"
+    },
+    "presentation": [
+        "Étudiant en 3e année de BUT Métiers du Multimédia et de l’Internet à l’IUT du Limousin, j’ai développé une solide expertise à travers des projets variés et concrets. Mon parcours m’a permis d’acquérir des compétences en design graphique, développement web, vidéo et communication digitale.",
+        "Polyvalent et créatif, j’aime relever des défis techniques tout en gardant une approche centrée sur l’utilisateur. Chaque projet est pour moi une opportunité d’apprendre et de repousser mes limites."
+    ],
+    "mots": [
+        { "texte": "Créatif", "couleur": "#e8572a", "texteCouleur": "clair", "rotation": -6, "forme": "rond" },
+        { "texte": "Curieux", "couleur": "#f2b33d", "texteCouleur": "sombre", "rotation": 4, "forme": "etiquette" },
+        { "texte": "Polyvalent", "couleur": "#1f6f5c", "texteCouleur": "clair", "rotation": -3, "forme": "etiquette" },
+        { "texte": "Passionné", "couleur": "#f4a6b8", "texteCouleur": "sombre", "rotation": 7, "forme": "rond" }
+    ],
+    "parcours": [
+        { "numero": "A1", "titre": "Brevet des collèges", "date": "2021" },
+        { "numero": "A2", "titre": "Baccalauréat", "date": "2024" },
+        { "numero": "A3", "titre": "BUT MMI, 3e année", "detail": "IUT du Limousin", "date": "En cours", "enCours": true }
+    ],
+    "outils": [
+        {
+            "categorie": "Design graphique",
+            "outils": [
+                { "nom": "Illustrator", "description": "Logos, illustrations vectorielles, identités visuelles et supports print." },
+                { "nom": "Photoshop", "description": "Retouche, photomontage, mockups et textures." },
+                { "nom": "InDesign", "description": "Mise en page print et numérique : affiches, brochures et documents." },
+                { "nom": "Figma", "description": "UI/UX, wireframes et prototypes interactifs desktop & mobile." }
+            ]
+        },
+        {
+            "categorie": "Motion, vidéo & 3D",
+            "outils": [
+                { "nom": "After Effects", "description": "Motion design 2D, parallaxe, compositing et effets." },
+                { "nom": "Premiere Pro", "description": "Montage, rythme, sound design et post-production." },
+                { "nom": "DaVinci Resolve", "description": "Étalonnage et color grading pour donner une ambiance." },
+                { "nom": "Blender", "description": "Modélisation, texturing et rendu 3D." }
+            ]
+        },
+        {
+            "categorie": "Web",
+            "outils": [
+                { "nom": "HTML & CSS", "description": "Intégration responsive, animations et interfaces soignées." },
+                { "nom": "JavaScript", "description": "Interactions, logique front et composants React." },
+                { "nom": "PHP & MySQL", "description": "Sites dynamiques connectés à une base de données." },
+                { "nom": "WordPress", "description": "Création de sites, thèmes et e-commerce avec WooCommerce." }
+            ]
+        },
+        {
+            "categorie": "IA",
+            "outils": [
+                { "nom": "ChatGPT", "description": "Recherche d’idées, rédaction et reformulation de contenus." },
+                { "nom": "Claude", "description": "Aide au code, analyse de documents et rédaction." },
+                { "nom": "Gemini", "description": "Recherche, synthèse et exploration de pistes créatives." },
+                { "nom": "Copilot", "description": "Assistance au développement directement dans l’éditeur de code." }
+            ]
+        }
+    ],
+    "contact": {
+        "email": "lardiercyprien@gmail.com",
+        "telephone": "07 71 70 62 46",
+        "telephoneHref": "tel:+33771706246",
+        "linkedin": "https://www.linkedin.com/in/cyprien-lardier-145bba351/",
+        "cv": "/cv-cyprien-lardier.pdf",
+        "rechercheStage": true
+    }
+}

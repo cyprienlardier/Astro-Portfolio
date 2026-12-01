@@ -1,0 +1,30 @@
+---
+// En-tête du site : nom, accroche et navigation. Le nom ramène à l'accueil depuis toutes les pages.
+interface Props {
+	// Couleurs claires pour une page à fond sombre (ex : Bonus track)
+	sombre?: boolean;
+}
+const { sombre = false } = Astro.props;
+
+// Chemin sans le « / » final (sauf l'accueil), pour comparer avec les liens
+const chemin = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const actuelle = (href: string) => (chemin === href ? 'page' : undefined);
+
+const texte = sombre ? 'text-creme' : 'text-encre';
+// Le lien de la page en cours est souligné
+const lien = `${texte} aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px]`;
+---
+
+<header class="mx-auto flex max-w-[1440px] flex-col gap-2 px-6 pt-8 md:flex-row md:items-baseline md:gap-[46px] md:px-12">
+	<a href="/" class:list={['text-lg font-semibold hover:no-underline', texte]}>Cyprien Lardier — Portfolio</a>
+
+	<p class:list={['hidden text-sm font-medium lg:block', sombre ? 'text-creme/60' : 'text-brun-clair']}>
+		Disquaire de projets — BUT MMI · IUT du Limousin
+	</p>
+
+	<nav class:list={['flex flex-wrap items-baseline gap-x-[26px] gap-y-1 text-sm font-medium md:ml-auto md:justify-end', texte]}>
+		<a href="/projets" class:list={['font-bold', lien]} aria-current={actuelle('/projets')}>La discothèque</a>
+		<a href="/face-b" class={lien} aria-current={actuelle('/face-b')}>Face B (Qui suis-je ?)</a>
+		<a href="/contact" class={lien} aria-current={actuelle('/contact')}>Bonus track (Contact)</a>
+	</nav>
+</header>

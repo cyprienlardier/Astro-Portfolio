@@ -1,0 +1,5 @@
+[
+    { "slug": "web-ux", "nom": "Web & UX", "couleur": "#e8572a", "texte": "clair" },
+    { "slug": "design-graphique", "nom": "Design graphique", "couleur": "#f4a6b8", "texte": "sombre" },
+    { "slug": "motion-video", "nom": "Motion & vidéo", "couleur": "#1f6f5c", "texte": "clair" }
+]

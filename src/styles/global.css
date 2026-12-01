@@ -1,13 +1,57 @@
 @import "tailwindcss";
 
+/* Couleurs et police de la maquette Figma, utilisables en classes Tailwind
+   (ex : bg-creme, text-encre, text-orange, font-sans). */
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-a {
-    color: blue;
-}
-a:hover {
-    text-decoration: underline;
+    --color-creme: #f3ebdd;
+    --color-encre: #1e1a16;
+    --color-orange: #e8572a;
+    --color-moutarde: #f2b33d;
+    --color-brun-clair: #8a7b6c;
+    --color-brun-texte: #6b5e52;
+    --color-platine: #4a2c24;
+    --color-platine-texte: #bfb2a3;
+    --color-bois: #c98b52;
+    --color-bois-fonce: #a86e3c;
+    --color-poignee: #7a4e2a;
 }
 
-button {
-    @apply p-1 m-1 border-1
+/* Styles par défaut placés dans le calque "base" :
+   les classes Tailwind (calque "utilities") peuvent ainsi les remplacer. */
+@layer base {
+    a {
+        color: blue;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+
+    button {
+        @apply p-1 m-1 border-1
+    }
+}
+
+/* Changement de visuel sur la pochette */
+@keyframes fondu {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Le disque sort de sa pochette (page d'un projet) */
+@keyframes sortie {
+    from {
+        translate: -282px 0;
+    }
+    to {
+        translate: 0 0;
+    }
+}
+
+@keyframes tourne {
+    to {
+        transform: rotate(360deg);
+    }
 }

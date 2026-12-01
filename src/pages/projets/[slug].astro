@@ -1,33 +1,32 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import projects from '../../database/projects.json';
+import Disque from '../../components/disque/Disque';
+import data from '../../database/projects.json';
+import type { Projet } from '../../components/disquaire/types';
 
 // Le template étant dans pages/projets/[slug].astro , il faut communiquer à astro toutes les pages qui peuvent exister.
-// On génère une page par projet, à partir de son "slug" (ex : /projets/projet-1).
+// On génère une page par projet, à partir de son "slug" (ex : /projets/olivium).
+// getStaticPaths ne voit que les imports : on prépare donc la liste à l'intérieur.
 export function getStaticPaths() {
-	return projects.map((project) => ({
+	// Le JSON importé est typé « type: string » : on précise qu'il suit le type Projet.
+	const projects = data as Projet[];
+	return projects.map((project, i) => ({
 		params: { slug: project.slug },
-		// project sera transmis dans les props de la page
-		props: { project },
+		// project sera transmis dans les props de la page, avec les disques précédent et suivant
+		props: {
+			project,
+			precedent: projects[(i - 1 + projects.length) % projects.length],
+			suivant: projects[(i + 1) % projects.length],
+		},
 	}));
 }
 
-// ici on récupère les props transmises (en l'occurence, project)
-const { project } = Astro.props;
+// ici on récupère les props transmises
+const { project, precedent, suivant } = Astro.props;
 ---
 
-<Layout title={project.name}>
-	<a href="/projets"> &lt; Retour aux projets</a>
-
-	<h1>{project.name}</h1>
-
-	<img src={project.image} />
-
-	<p>{project.description}</p>
-
-	<ul>
-		{project.technologies.map((techno) => (
-			<li class="text-sm">{techno}</li>
-		))}
-	</ul>
+<!-- Chaque projet a sa propre couleur de fond (champ "fond" de projects.json) -->
+<Layout title={`${project.name} — Cyprien Lardier`} large entete={false} fond={project.fond}>
+	<Disque client:load projet={project} precedent={precedent} suivant={suivant} />
+	<Fragment slot="footer" />
 </Layout>

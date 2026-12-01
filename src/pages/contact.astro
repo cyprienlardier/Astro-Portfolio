@@ -1,0 +1,132 @@
+---
+// « Bonus track » = le morceau caché à la fin de l'album : la page Contact.
+// Données : src/database/about.json (champ "contact").
+import Layout from '../layouts/Layout.astro';
+import Vinyle from '../components/disquaire/Vinyle';
+import about from '../database/about.json';
+
+const { contact } = about;
+const fond = '#173f35';
+---
+
+<Layout title="Bonus track — Contact — Cyprien Lardier" large fond={fond} sombre>
+	<div
+		class="text-creme"
+		style={`--ligne: color-mix(in srgb, #f3ebdd 15%, ${fond}); --attenue: color-mix(in srgb, #f3ebdd 62%, ${fond});`}
+	>
+		<div class="grid items-center gap-12 pt-14 min-[1100px]:grid-cols-[1fr_440px] min-[1100px]:gap-16">
+			<div>
+				<p class="text-[13px] font-semibold tracking-wide text-moutarde">BONUS TRACK</p>
+				<h1 class="mt-3 text-[56px] leading-[0.92] font-bold tracking-[-0.04em] text-creme sm:text-[96px]">
+					Une idée&nbsp;?<br /><span class="text-moutarde">Parlons-en.</span>
+				</h1>
+				{
+					contact.rechercheStage && (
+						<p class="mt-8 inline-flex items-center gap-2.5 rounded-full border border-moutarde px-4 py-2 text-xs font-bold tracking-wide text-moutarde">
+							<span class="relative flex size-2.5" aria-hidden="true">
+								<span class="absolute inline-flex size-full rounded-full bg-moutarde opacity-75 motion-safe:animate-ping" />
+								<span class="relative inline-flex size-2.5 rounded-full bg-moutarde" />
+							</span>
+							EN RECHERCHE DE STAGE
+						</p>
+					)
+				}
+			</div>
+
+			<!-- Le disque qui tourne (rien ne bouge si l'utilisateur préfère moins d'animations) -->
+			<div class="mx-auto w-full max-w-[440px]" aria-hidden="true">
+				<div class="motion-safe:animate-[tourne_12s_linear_infinite]">
+					<Vinyle projet={{ couleur: '#f2b33d', texte: 'sombre' }} taille="100%" etiquette="CL." />
+				</div>
+			</div>
+		</div>
+
+		<!-- Les 4 pistes de contact -->
+		<ol class="mt-20 border-t border-(--ligne)">
+			<li class="grid items-center gap-x-6 gap-y-3 border-b border-(--ligne) py-6 md:grid-cols-[56px_160px_1fr_auto]">
+				<span class="text-sm font-semibold text-(--attenue)">01</span>
+				<span class="text-[17px] font-medium">Mail</span>
+				<a href={`mailto:${contact.email}`} class="min-w-0 truncate text-xl font-medium text-creme">{contact.email}</a>
+				<div class="flex flex-wrap gap-3">
+					<a
+						href={`mailto:${contact.email}`}
+						class="rounded-full bg-moutarde px-[18px] py-[11px] text-sm font-semibold text-encre hover:no-underline hover:brightness-110"
+					>
+						Envoyer un mail ↗
+					</a>
+					<button
+						type="button"
+						data-copier={contact.email}
+						class="m-0 cursor-pointer rounded-full border border-creme bg-transparent px-[18px] py-[11px] text-sm font-semibold text-creme hover:bg-creme/10"
+					>
+						<span aria-live="polite">Copier</span>
+					</button>
+				</div>
+			</li>
+			<li>
+				<a
+					href={contact.linkedin}
+					target="_blank"
+					rel="noopener"
+					class="grid items-center gap-x-6 gap-y-3 border-b border-(--ligne) py-6 text-creme transition-colors hover:bg-creme/5 hover:no-underline md:grid-cols-[56px_160px_1fr_auto]"
+				>
+					<span class="text-sm font-semibold text-(--attenue)">02</span>
+					<span class="text-[17px] font-medium">LinkedIn</span>
+					<span class="text-xl font-medium">Mon profil ↗</span>
+					<span class="hidden text-sm text-(--attenue) md:block">linkedin.com</span>
+				</a>
+			</li>
+			<li>
+				<a
+					href={contact.telephoneHref}
+					class="grid items-center gap-x-6 gap-y-3 border-b border-(--ligne) py-6 text-creme transition-colors hover:bg-creme/5 hover:no-underline md:grid-cols-[56px_160px_1fr_auto]"
+				>
+					<span class="text-sm font-semibold text-(--attenue)">03</span>
+					<span class="text-[17px] font-medium">Téléphone</span>
+					<span class="text-xl font-medium tabular-nums">{contact.telephone}</span>
+					<span class="hidden text-sm text-(--attenue) md:block">Appeler</span>
+				</a>
+			</li>
+			<li>
+				<a
+					href={contact.cv}
+					download
+					class="grid items-center gap-x-6 gap-y-3 border-b border-(--ligne) py-6 text-creme transition-colors hover:bg-creme/5 hover:no-underline md:grid-cols-[56px_160px_1fr_auto]"
+				>
+					<span class="text-sm font-semibold text-(--attenue)">04</span>
+					<span class="text-[17px] font-medium">Mon CV</span>
+					<span class="text-xl font-medium">Télécharger mon CV ↗</span>
+					<span class="hidden text-sm text-(--attenue) md:block">PDF</span>
+				</a>
+			</li>
+		</ol>
+	</div>
+
+	<nav slot="footer" class="mt-16 flex flex-wrap items-center justify-between gap-4 py-10 text-creme">
+		<a href="/face-b" class="text-[15px] font-medium text-creme">← Face B</a>
+		<a href="/" class="text-[15px] font-medium text-creme">Retour au bac</a>
+	</nav>
+</Layout>
+
+<script>
+	// « Copier » : copie l'adresse dans le presse-papier et affiche « Copié ! » pendant 2 s
+	document.querySelectorAll<HTMLButtonElement>('[data-copier]').forEach((bouton) => {
+		const libelle = bouton.querySelector('span') as HTMLSpanElement;
+		bouton.addEventListener('click', async () => {
+			const texte = bouton.dataset.copier ?? '';
+			try {
+				await navigator.clipboard.writeText(texte);
+				libelle.textContent = 'Copié !';
+			} catch {
+				// Secours si l'API presse-papier est refusée : on sélectionne le texte dans un champ caché
+				const champ = Object.assign(document.createElement('textarea'), { value: texte });
+				champ.style.cssText = 'position:fixed;opacity:0';
+				document.body.append(champ);
+				champ.select();
+				libelle.textContent = document.execCommand('copy') ? 'Copié !' : 'Copie impossible';
+				champ.remove();
+			}
+			setTimeout(() => (libelle.textContent = 'Copier'), 2000);
+		});
+	});
+</script>

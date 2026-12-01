@@ -1,13 +1,22 @@
 ---
 // Layout commun à toutes les pages : <head>, navigation et pied de page.
 import '../styles/global.css';
+import Header from '../components/Header.astro';
 import Modal from '../components/Modal';
 
 interface Props {
 	title: string;
+	// Pleine largeur (1440px) pour les pages mises en page comme la maquette, ex : l'accueil.
+	large?: boolean;
+	// false pour une page qui a sa propre barre du haut (ex : la page d'un projet)
+	entete?: boolean;
+	// Couleur de fond de la page (sinon crème)
+	fond?: string;
+	// true si le fond est sombre : la barre du haut passe en crème
+	sombre?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, large = false, entete = true, fond, sombre = false } = Astro.props;
 ---
 
 <html lang="fr">
@@ -16,37 +25,39 @@ const { title } = Astro.props;
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 		<title>{title}</title>
 	</head>
-	<body class="min-h-screen bg-white text-gray-900">
-		<header>
-			<nav class="mx-auto flex max-w-4xl gap-6 p-4">
-				<a href="/">Mon portfolio</a>
-				<a href="/projets">Projets</a>
-			</nav>
-		</header>
+	<body class="min-h-screen bg-creme font-sans text-encre" style={fond ? `background-color: ${fond}` : undefined}>
+		{entete && <Header sombre={sombre} />}
 
-		<main class="mx-auto max-w-4xl p-4">
+		<main class:list={['mx-auto', large ? 'max-w-[1440px] px-6 md:px-12' : 'max-w-4xl p-4']}>
 			<!-- Slot est un espace destiné à recevoir le contenu du tag <Layout> -->
 			<slot />
 		</main>
 
-		<footer class="mx-auto max-w-4xl">
-			<!-- Modale en JavaScript natif : on utilise la balise <dialog> du navigateur -->
-			<button id="open-modal">Démo javascript</button>
-			<dialog id="modal" class="m-auto p-6 backdrop:bg-black/50">
-				<p>Bonjour depuis JavaScript !</p>
-				<button id="close-modal">Fermer</button>
-			</dialog>
+		<footer class:list={['mx-auto', large ? 'max-w-[1440px] px-6 md:px-12' : 'max-w-4xl']}>
+			<!-- Une page peut remplacer ce pied de page avec <div slot="footer">...</div>.
+			     Sinon, le contenu ci-dessous (les démos) est affiché par défaut. -->
+			<slot name="footer">
+				<!-- Modale en JavaScript natif : on utilise la balise <dialog> du navigateur -->
+				<button id="open-modal">Démo javascript</button>
+				<dialog id="modal" class="m-auto p-6 backdrop:bg-black/50">
+					<p>Bonjour depuis JavaScript !</p>
+					<button id="close-modal">Fermer</button>
+				</dialog>
 
-			<!-- Modale en React : client:load envoie le JS du composant au navigateur et non à Astro -->
-			<Modal client:load />
+				<!-- Modale en React : client:load envoie le JS du composant au navigateur et non à Astro -->
+				<Modal client:load />
+
+				<script>
+					const modal = document.querySelector('#modal') as HTMLDialogElement;
+					document.querySelector('#open-modal')?.addEventListener('click', () => modal.showModal());
+					document.querySelector('#close-modal')?.addEventListener('click', () => modal.close());
+				</script>
+			</slot>
 		</footer>
-
-		<script>
-			const modal = document.querySelector('#modal') as HTMLDialogElement;
-			document.querySelector('#open-modal')?.addEventListener('click', () => modal.showModal());
-			document.querySelector('#close-modal')?.addEventListener('click', () => modal.close());
-		</script>
 	</body>
 </html>
